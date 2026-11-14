@@ -3,4 +3,6 @@ project(ThermoSim)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(ThermoSim main.cpp)
+add_executable(ThermoSim main.cpp
+        Numerics/Material.cpp
+        Numerics/Material.h)
