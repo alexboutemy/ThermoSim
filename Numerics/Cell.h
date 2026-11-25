@@ -21,7 +21,7 @@ public:
             throw std::invalid_argument("Temperature must be positive");
         }
         if (length_ <= 0 ) {
-            throw std::invalid_argument("Temperature must be strictly positive");
+            throw std::invalid_argument("Length must be strictly positive");
         }
         if (crossSectionArea_ <= 0 ) {
             throw std::invalid_argument("Cross Section Area must be strictly positive");
