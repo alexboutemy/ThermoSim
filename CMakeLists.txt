@@ -1,8 +1,15 @@
-cmake_minimum_required(VERSION 4.4)
-project(ThermoSim)
+cmake_minimum_required(VERSION 3.20)
+project(ThermoSim LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+include(CTest)
 
-add_executable(ThermoSim main.cpp
-        Numerics/Material.cpp
-        Numerics/Material.h)
+add_library(thermosim_core Physics/Material.cpp)
+target_compile_features(thermosim_core PUBLIC cxx_std_20)
+target_include_directories(thermosim_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Physics")
+
+add_executable(ThermoSim main.cpp)
+target_link_libraries(ThermoSim PRIVATE thermosim_core)
+
+if(BUILD_TESTING)
+    add_subdirectory(Tests)
+endif()
