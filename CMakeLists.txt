@@ -7,7 +7,9 @@ add_library(thermosim_core Physics/Material.cpp)
 target_compile_features(thermosim_core PUBLIC cxx_std_20)
 target_include_directories(thermosim_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Physics")
 
-add_executable(ThermoSim main.cpp)
+add_executable(ThermoSim main.cpp
+        Numerics/Cell.cpp
+        Numerics/Cell.h)
 target_link_libraries(ThermoSim PRIVATE thermosim_core)
 
 if(BUILD_TESTING)
