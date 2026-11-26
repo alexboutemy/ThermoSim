@@ -12,6 +12,8 @@ FetchContent_MakeAvailable(googletest)
 add_executable(thermosim_tests
         physics/test_material.cpp
         Numerics/test_cell.cpp
+        ../Numerics/Mesh.cpp
+        ../Numerics/Mesh.h
 )
 
 target_link_libraries(thermosim_tests
