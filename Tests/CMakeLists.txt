@@ -11,11 +11,13 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(thermosim_tests
         physics/test_material.cpp
+        Numerics/test_cell.cpp
 )
 
 target_link_libraries(thermosim_tests
         PRIVATE
         thermosim_core
+        GTest::gmock
         GTest::gtest_main
 )
 

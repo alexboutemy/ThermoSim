@@ -10,7 +10,7 @@
 
 class Cell {
 private:
-    Material material_;
+    thermosim::physics::Material material_;
     double temperature_;
     double length_;
     double crossSectionArea_;
