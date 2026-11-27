@@ -4,6 +4,7 @@
 
 #ifndef THERMOSIM_MESH_H
 #define THERMOSIM_MESH_H
+#include <numeric>
 #include <vector>
 
 #include "Cell.h"
