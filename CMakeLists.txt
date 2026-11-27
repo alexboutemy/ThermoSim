@@ -12,7 +12,9 @@ target_include_directories(thermosim_core PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/Numerics"
 )
 
-add_executable(ThermoSim main.cpp)
+add_executable(ThermoSim main.cpp
+        Physics/boundary/BoundaryCondition.cpp
+        Physics/boundary/BoundaryCondition.h)
 target_link_libraries(ThermoSim PRIVATE thermosim_core)
 
 if(BUILD_TESTING)
