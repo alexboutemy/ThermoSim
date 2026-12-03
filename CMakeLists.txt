@@ -5,7 +5,9 @@ include(CTest)
 
 add_library(thermosim_core Physics/Material.cpp Numerics/Cell.cpp Numerics/Cell.h
         Numerics/Mesh.cpp
-        Numerics/Mesh.h)
+        Numerics/Mesh.h
+        Physics/boundary/DirichletBC.cpp
+        Physics/boundary/DirichletBC.h)
 target_compile_features(thermosim_core PUBLIC cxx_std_20)
 target_include_directories(thermosim_core PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/Physics"

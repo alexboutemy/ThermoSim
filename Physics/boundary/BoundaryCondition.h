@@ -7,9 +7,7 @@
 
 #pragma once
 
-namespace thermosim::mesh {
-    class Cell;
-}
+class Cell;
 
 namespace thermosim::physics::boundary {
 
@@ -19,7 +17,7 @@ namespace thermosim::physics::boundary {
 
         [[nodiscard]]
         virtual double computeHeatFlux(
-            const mesh::Cell& cell
+            const Cell& cell
         ) const = 0;
     };
 
