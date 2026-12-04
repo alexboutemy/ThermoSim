@@ -32,9 +32,15 @@ public:
     }
 
     [[nodiscard]] Cell& getCell(std::size_t index) {
+        if (index >= cells_.size()) {
+            throw std::out_of_range("Index out of bounds");
+        }
         return cells_.at(index);
     }
     [[nodiscard]]  const Cell& getCell(std::size_t index) const {
+        if (index >= cells_.size()) {
+            throw std::out_of_range("Index out of bounds");
+        }
         return cells_.at(index);
     }
 
