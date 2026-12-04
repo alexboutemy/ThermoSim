@@ -18,7 +18,9 @@ target_include_directories(thermosim_core PUBLIC
 
 add_executable(ThermoSim main.cpp
         Physics/boundary/BoundaryCondition.cpp
-        Physics/boundary/BoundaryCondition.h)
+        Physics/boundary/BoundaryCondition.h
+        Physics/boundary/RobinBC.cpp
+        Physics/boundary/RobinBC.h)
 target_link_libraries(ThermoSim PRIVATE thermosim_core)
 
 if(BUILD_TESTING)
