@@ -14,6 +14,7 @@ add_executable(thermosim_tests
         Numerics/test_cell.cpp
         ../Numerics/Mesh.cpp
         ../Numerics/Mesh.h
+        Numerics/test_mesh.cpp
 )
 
 target_link_libraries(thermosim_tests
