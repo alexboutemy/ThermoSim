@@ -6,6 +6,8 @@ include(CTest)
 add_library(thermosim_core Physics/Material.cpp Numerics/Cell.cpp Numerics/Cell.h
         Numerics/Mesh.cpp
         Numerics/Mesh.h
+        Physics/boundary/BoundaryCondition.cpp
+        Physics/boundary/BoundaryCondition.h
         Physics/boundary/DirichletBC.cpp
         Physics/boundary/DirichletBC.h
         Physics/boundary/NeumannBC.cpp
@@ -13,12 +15,11 @@ add_library(thermosim_core Physics/Material.cpp Numerics/Cell.cpp Numerics/Cell.
 target_compile_features(thermosim_core PUBLIC cxx_std_20)
 target_include_directories(thermosim_core PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/Physics"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Physics/boundary"
         "${CMAKE_CURRENT_SOURCE_DIR}/Numerics"
 )
 
 add_executable(ThermoSim main.cpp
-        Physics/boundary/BoundaryCondition.cpp
-        Physics/boundary/BoundaryCondition.h
         Physics/boundary/RobinBC.cpp
         Physics/boundary/RobinBC.h)
 target_link_libraries(ThermoSim PRIVATE thermosim_core)
