@@ -50,7 +50,7 @@ public:
         return (getMaterial().getDensity())*getVolume();
     };
     [[nodiscard]] double getThermalCapacity() const {
-        return getMass()*(getMaterial().getSpecificHeatCapacity_());
+        return getMass()*(getMaterial().getSpecificHeatCapacity());
     };
 
 

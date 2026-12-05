@@ -52,13 +52,139 @@ TEST(MeshTest, ConstructorDoesntAcceptEmptyVector) {
         std::invalid_argument);
 }
 
+TEST(MeshTest, AcceptsSingleCell) {
+    Mesh mesh(std::vector<Cell>{cell1});
 
+    ASSERT_EQ(mesh.getCellCount(), 1u);
+
+    EXPECT_DOUBLE_EQ(
+        mesh.getCell(0).getTemperature(),
+        cell1.getTemperature()
+    );
+}
+
+TEST(MeshTest, PreservesCellProperties) {
+    std::vector<Cell> cells={cell1, cell2, cell3, cell4, cell5};
+    Mesh mesh(cells);
+
+    ASSERT_EQ(mesh.getCellCount(), cells.size());
+
+    for (std::size_t i = 0; i < cells.size(); ++i) {
+        SCOPED_TRACE(i);
+
+        const Cell& actual = mesh.getCell(i);
+        const Cell& expected = cells.at(i);
+
+        EXPECT_DOUBLE_EQ(
+            actual.getTemperature(),
+            expected.getTemperature()
+        );
+
+        EXPECT_DOUBLE_EQ(
+            actual.getLength(),
+            expected.getLength()
+        );
+
+        EXPECT_DOUBLE_EQ(
+            actual.getCrossSectionArea(),
+            expected.getCrossSectionArea()
+        );
+
+        const auto& actualMaterial = actual.getMaterial();
+        const auto& expectedMaterial = expected.getMaterial();
+
+        EXPECT_DOUBLE_EQ(
+            actualMaterial.getConductivity(),
+            expectedMaterial.getConductivity()
+        );
+
+        EXPECT_DOUBLE_EQ(
+            actualMaterial.getDensity(),
+            expectedMaterial.getDensity()
+        );
+
+        EXPECT_DOUBLE_EQ(
+            actualMaterial.getSpecificHeatCapacity(),
+            expectedMaterial.getSpecificHeatCapacity()
+        );
+    }
+}
+
+TEST(MeshTest, OwnsIndependentCells) {
+    std::vector<Cell> cells={cell1, cell2, cell3, cell4, cell5};
+    std::vector<Cell> originalCells = cells;
+
+    Mesh mesh(originalCells);
+
+    originalCells.at(0).setTemperature(500.0);
+    originalCells.clear();
+
+    ASSERT_EQ(mesh.getCellCount(), cells.size());
+
+    EXPECT_DOUBLE_EQ(
+        mesh.getCell(0).getTemperature(),
+        roomTemperature
+    );
+}
+TEST(MeshTest, AcceptsMovedVector) {
+    std::vector<Cell> cells={cell1, cell2, cell3, cell4, cell5};
+    std::vector<Cell> originalCells = cells;
+
+    const std::size_t expectedSize = originalCells.size();
+
+    Mesh mesh(std::move(originalCells));
+
+    ASSERT_EQ(mesh.getCellCount(), expectedSize);
+
+    for (std::size_t i = 0; i < expectedSize; ++i) {
+        SCOPED_TRACE(i);
+
+        EXPECT_DOUBLE_EQ(
+            mesh.getCell(i).getTemperature(),
+            cells.at(i).getTemperature()
+        );
+    }
+}
+
+TEST(MeshTest, AcceptsHeterogeneousCells) {
+    const thermosim::physics::Material steel(
+        50.0, 7850.0, 470.0
+    );
+
+    std::vector<Cell> heterogeneousCells{
+        Cell(aluminium, 300.0, 0.1, 0.0001),
+        Cell(steel,     350.0, 0.2, 0.0002),
+        Cell(aluminium, 400.0, 0.3, 0.0003)
+    };
+
+    Mesh mesh(heterogeneousCells);
+
+    ASSERT_EQ(mesh.getCellCount(), 3u);
+
+    EXPECT_DOUBLE_EQ(
+        mesh.getCell(1).getMaterial().getConductivity(),
+        steel.getConductivity()
+    );
+
+    EXPECT_DOUBLE_EQ(mesh.getCell(1).getLength(), 0.2);
+    EXPECT_DOUBLE_EQ(mesh.getCell(1).getCrossSectionArea(), 0.0002);
+}
 
 TEST(MeshTest, MeshObjectHasCorrectTotalLength) {
     std::vector<Cell> cells={cell1, cell2, cell3, cell4, cell5};
     Mesh mesh=Mesh(cells);
     double ExpectedLength = 0.5;
     EXPECT_DOUBLE_EQ(mesh.getTotalLength(),ExpectedLength);
+}
+
+TEST(MeshTest, GetTotalLengthReturnsCorrectValueWithNonUniformMesh) {
+    Mesh nonUniformMesh({
+        Cell(aluminium, 300.0, 0.1, cellArea),
+        Cell(aluminium, 300.0, 0.2, cellArea),
+        Cell(aluminium, 300.0, 0.3, cellArea)
+    });
+    double ExpectedLength = 0.6;
+    EXPECT_DOUBLE_EQ(nonUniformMesh.getTotalLength(),ExpectedLength);
 }
 
 TEST(MeshTest, MeshObjectHasCorrectCellsNumber) {
@@ -101,6 +227,59 @@ TEST(MeshTest,  GetCellThrowsOnInvalidIndex) {
     );
     }
 
+TEST(MeshTest, GetCellAllowsModification) {
+    Mesh mesh({cell1, cell2});
+
+    Cell& cell = mesh.getCell(0);
+
+    cell.setTemperature(500.0);
+
+    EXPECT_DOUBLE_EQ(
+        mesh.getCell(0).getTemperature(),
+        500.0
+    );
+
+    EXPECT_DOUBLE_EQ(
+        mesh.getCell(1).getTemperature(),
+        cell2.getTemperature()
+    );
+}
+
+TEST(MeshTest, GetCellConstOverload) {
+    const Mesh mesh({cell1, cell2});
+
+    const Cell& cell = mesh.getCell(0);
+
+    EXPECT_DOUBLE_EQ(
+        cell.getTemperature(),
+        cell1.getTemperature()
+    );
+
+    EXPECT_THROW(
+        (void)mesh.getCell(2),
+        std::out_of_range
+    );
+}
+
+TEST(MeshTest, GetCellsReturnsCorrectVector) {
+    const Mesh mesh({
+        cell1, cell2, cell3, cell4, cell5
+    });
+
+    const auto& cells = mesh.getCells();
+
+    ASSERT_EQ(cells.size(), 5u);
+
+    EXPECT_DOUBLE_EQ(
+        cells.front().getTemperature(),
+        cell1.getTemperature()
+    );
+
+    EXPECT_DOUBLE_EQ(
+        cells.back().getTemperature(),
+        cell5.getTemperature()
+    );
+}
 TEST(MeshTest,  GetTotalVolumeReturnsCorrectVolume) {
     std::vector<Cell> cells{
         cell1, cell2, cell3, cell4, cell5
@@ -111,6 +290,16 @@ TEST(MeshTest,  GetTotalVolumeReturnsCorrectVolume) {
     EXPECT_DOUBLE_EQ(
     mesh.getTotalVolume(),5*cellLength*cellArea);
 
+}
+
+TEST(MeshTest, GetTotalVolumeReturnsCorrectValueWithNonUniformMesh) {
+    Mesh nonUniformMesh({
+        Cell(aluminium, 300.0, 0.1, 1.0e-4),
+        Cell(aluminium, 300.0, 0.2, 2.0e-4),
+        Cell(aluminium, 300.0, 0.3, 3.0e-4)
+    });
+    double ExpectedVolume =(1.0e-5+4.0e-5+9.0e-5);
+    EXPECT_DOUBLE_EQ(nonUniformMesh.getTotalVolume(),ExpectedVolume);
 }
 
 TEST(MeshTest,  GetCellCenterReturnsCorrectLength) {

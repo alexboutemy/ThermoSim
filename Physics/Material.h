@@ -49,7 +49,7 @@ namespace thermosim::physics {
             return density_;
         }
 
-        [[nodiscard]] double getSpecificHeatCapacity_() const {
+        [[nodiscard]] double getSpecificHeatCapacity() const {
             return specificHeatCapacity_;
         }
     };

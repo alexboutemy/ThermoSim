@@ -20,7 +20,7 @@ TEST(MaterialTest, ConstructorAcceptsValidValues) {
 
     EXPECT_DOUBLE_EQ(aluminium.getConductivity(), aluminiumConductivity);
     EXPECT_DOUBLE_EQ(aluminium.getDensity(), aluminiumDensity);
-    EXPECT_DOUBLE_EQ(aluminium.getSpecificHeatCapacity_(), aluminiumSpecificHeatCapacity);
+    EXPECT_DOUBLE_EQ(aluminium.getSpecificHeatCapacity(), aluminiumSpecificHeatCapacity);
 }
 
 // Conductivity validation
