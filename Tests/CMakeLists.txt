@@ -16,6 +16,7 @@ add_executable(thermosim_tests
         ../Numerics/Mesh.h
         Numerics/test_mesh.cpp
         physics/boundary/test_boundary_condition.cpp
+        physics/boundary/test_dirichletBC.cpp
 )
 
 target_link_libraries(thermosim_tests
