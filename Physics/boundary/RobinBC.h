@@ -5,6 +5,8 @@
 #ifndef THERMOSIM_ROBINBC_H
 #define THERMOSIM_ROBINBC_H
 
+#include "BoundaryCondition.h"
+
 
 namespace thermosim::physics::boundary {
 

@@ -11,7 +11,9 @@ add_library(thermosim_core Physics/Material.cpp Numerics/Cell.cpp Numerics/Cell.
         Physics/boundary/DirichletBC.cpp
         Physics/boundary/DirichletBC.h
         Physics/boundary/NeumannBC.cpp
-        Physics/boundary/NeumannBC.h)
+        Physics/boundary/NeumannBC.h
+        Physics/boundary/RobinBC.cpp
+        Physics/boundary/RobinBC.h)
 target_compile_features(thermosim_core PUBLIC cxx_std_20)
 target_include_directories(thermosim_core PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/Physics"
@@ -19,9 +21,7 @@ target_include_directories(thermosim_core PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/Numerics"
 )
 
-add_executable(ThermoSim main.cpp
-        Physics/boundary/RobinBC.cpp
-        Physics/boundary/RobinBC.h)
+add_executable(ThermoSim main.cpp)
 target_link_libraries(ThermoSim PRIVATE thermosim_core)
 
 if(BUILD_TESTING)
