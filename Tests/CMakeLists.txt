@@ -18,6 +18,7 @@ add_executable(thermosim_tests
         physics/boundary/test_boundary_condition.cpp
         physics/boundary/test_dirichletBC.cpp
         physics/boundary/test_robinBC.cpp
+        physics/boundary/test_NeumannBC.cpp
 )
 
 target_link_libraries(thermosim_tests
