@@ -27,6 +27,7 @@ namespace {
     constexpr double negativeHeatFluxDensity = -1.0; // W/m^2
     constexpr double zeroHeatFluxDensity = 0.0; // W/m^2
     constexpr double infiniteHeatFluxDensity = std::numeric_limits<double>::infinity();
+    constexpr double nanHeatFluxDensity = std::numeric_limits<double>::quiet_NaN();
     constexpr double zeroThermalPower = 0.0; // W
     constexpr double doublingFactor = 2.0;
 
@@ -43,18 +44,36 @@ TEST(NeumannBCTest, ConstructorAcceptsPositiveHeatFluxDensity) {
     EXPECT_DOUBLE_EQ(boundary.getHeatFluxDensity(), positiveHeatFluxDensity);
 }
 
+TEST(NeumannBCTest, ConstructorAcceptsNegativeHeatFluxDensity) {
+    const NeumannBC boundary(negativeHeatFluxDensity);
+    EXPECT_DOUBLE_EQ(boundary.getHeatFluxDensity(), negativeHeatFluxDensity);
+}
+
 TEST(NeumannBCTest, ConstructorAcceptsZeroHeatFluxDensity) {
     const NeumannBC boundary(zeroHeatFluxDensity);
     EXPECT_DOUBLE_EQ(boundary.getHeatFluxDensity(), zeroHeatFluxDensity);
 }
 
-TEST(NeumannBCTest, ConstructorThrowsOnInfiniteHeatFluxDensity) {
+TEST(NeumannBCTest, ConstructorThrowsOnPlusInfiniteHeatFluxDensity) {
     EXPECT_THROW(
         NeumannBC boundary(infiniteHeatFluxDensity),
         std::invalid_argument
     );
 }
 
+TEST(NeumannBCTest, ConstructorThrowsOnMinusInfiniteHeatFluxDensity) {
+    EXPECT_THROW(
+        NeumannBC boundary(-infiniteHeatFluxDensity),
+        std::invalid_argument
+    );
+}
+
+TEST(NeumannBCTest, ConstructorThrowsOnNaNHeatFluxDensity) {
+    EXPECT_THROW(
+        NeumannBC boundary(nanHeatFluxDensity),
+        std::invalid_argument
+    );
+}
 TEST(NeumannBCTest, ComputesPositiveThermalPower) {
     const NeumannBC boundary(positiveHeatFluxDensity);
 
