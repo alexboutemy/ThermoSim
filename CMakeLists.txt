@@ -13,9 +13,14 @@ add_library(thermosim_core Physics/Material.cpp Numerics/Cell.cpp Numerics/Cell.
         Physics/boundary/NeumannBC.cpp
         Physics/boundary/NeumannBC.h
         Physics/boundary/RobinBC.cpp
-        Physics/boundary/RobinBC.h)
+        Physics/boundary/RobinBC.h
+        Physics/Thermal_Interface.cpp
+        Physics/Thermal_Interface.h
+        NumericValidation.h)
 target_compile_features(thermosim_core PUBLIC cxx_std_20)
-target_include_directories(thermosim_core PUBLIC
+target_include_directories(thermosim_core
+    PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"
+    PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/Physics"
         "${CMAKE_CURRENT_SOURCE_DIR}/Physics/boundary"
         "${CMAKE_CURRENT_SOURCE_DIR}/Numerics"
