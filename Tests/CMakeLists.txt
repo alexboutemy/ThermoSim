@@ -12,8 +12,6 @@ FetchContent_MakeAvailable(googletest)
 add_executable(thermosim_tests
         physics/test_material.cpp
         Numerics/test_cell.cpp
-        ../Numerics/Mesh.cpp
-        ../Numerics/Mesh.h
         Numerics/test_mesh.cpp
         physics/boundary/test_boundary_condition.cpp
         physics/boundary/test_dirichletBC.cpp
