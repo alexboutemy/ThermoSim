@@ -34,6 +34,14 @@ namespace thermosim::physics {
         }
     }
 
+    const Mesh& ThermalSystem::getMesh() const noexcept{
+        return mesh_;
+    }
+
+    Mesh& ThermalSystem::getMesh() noexcept {
+        return mesh_;
+    }
+
     double ThermalSystem::computeNetThermalPower(
         std::size_t cellIndex
     ) const {
@@ -76,13 +84,86 @@ namespace thermosim::physics {
 
         return netPower;
     }
-
-    [[nodiscard]]
-    double computeTemperatureDerivative(
-        std::size_t cellIndex
-    ) const;
-
-    [[nodiscard]]
     std::vector<double>
-    computeTemperatureDerivatives() const;
+    ThermalSystem::computeNetThermalPowers() const {
+
+        const std::size_t cellCount = mesh_.getCellCount();
+
+        std::vector<double> netPowers(cellCount, 0.0);
+
+        // Left boundary
+        netPowers.front() +=
+            leftBoundary_->computeHeatFlux(
+                mesh_.getCell(0)
+            );
+
+        // Internal thermal exchanges
+        for (std::size_t i = 0; i + 1 < cellCount; ++i) {
+
+            const auto& leftCell = mesh_.getCell(i);
+            const auto& rightCell = mesh_.getCell(i + 1);
+
+            const double heatFlux =
+                ThermalInterface::computeHeatFlux(
+                    leftCell,
+                    rightCell
+                );
+
+            netPowers[i] -= heatFlux;
+            netPowers[i + 1] += heatFlux;
+        }
+
+        // Right boundary
+        netPowers.back() +=
+            rightBoundary_->computeHeatFlux(
+                mesh_.getCell(cellCount - 1)
+            );
+
+        return netPowers;
+    }
+    [[nodiscard]]
+    double ThermalSystem::computeTemperatureDerivative(
+        std::size_t cellIndex
+    ) const {
+
+        const auto& cell = mesh_.getCell(cellIndex);
+
+        const double netPower =
+            computeNetThermalPower(cellIndex);
+
+        const double mass =
+            cell.getMass();
+
+        const double specificHeatCapacity =
+            cell.getMaterial().getSpecificHeatCapacity();
+
+        return netPower / (mass * specificHeatCapacity);
+    }
+
+    [[nodiscard]]std::vector<double>
+    ThermalSystem::computeTemperatureDerivatives() const {
+
+        const std::size_t cellCount = mesh_.getCellCount();
+
+        std::vector<double> derivatives(cellCount);
+
+        for (std::size_t i = 0; i < cellCount; ++i) {
+
+            const auto& cell = mesh_.getCell(i);
+
+            const double netPower =
+                computeNetThermalPower(i);
+
+            const double mass =
+                cell.getMass();
+
+            const double specificHeatCapacity =
+                cell.getMaterial().getSpecificHeatCapacity();
+
+            derivatives[i] =
+                netPower / (mass * specificHeatCapacity);
+        }
+
+        return derivatives;
+    }
 }

@@ -43,6 +43,10 @@ namespace thermosim::physics {
         ) const;
 
         [[nodiscard]]
+        std::vector<double> computeNetThermalPowers(
+        ) const;
+
+        [[nodiscard]]
         double computeTemperatureDerivative(
             std::size_t cellIndex
         ) const;
